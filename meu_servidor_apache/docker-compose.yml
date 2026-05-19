@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  apache-server:
+    image: httpd:latest
+    container_name: meu_servidor_apache
+    ports:
+      - "8080:80"
+    volumes:
+      # Mapeia a pasta local 'public_html' para o diretório padrão do Apache
+      - ./public_html:/usr/local/apache2/htdocs/
+    restart: always
